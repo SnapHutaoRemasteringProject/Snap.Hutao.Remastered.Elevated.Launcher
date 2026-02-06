@@ -1,0 +1,75 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <UseWindowsForms>false</UseWindowsForms>
+    <UseWPF>false</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\Snap.Hutao.Remastered\Assets\Logo.ico</ApplicationIcon>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>embedded</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <SelfContained>true</SelfContained>
+    
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <StripSymbols>true</StripSymbols>
+    
+    <PackageId>Snap.Hutao.Remastered.Elevated.Launcher</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>SnapHutaoRemasteringProject</Authors>
+    <Company>SnapHutaoRemasteringProject</Company>
+    <Description>Elevated launcher for Snap.Hutao.Remastered application</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/Snap-HutaoRemasteringProject/Snap.Hutao</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Snap-HutaoRemasteringProject/Snap.Hutao</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>hutao;elevated;launcher;admin</PackageTags>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <IncludeBuildOutput>true</IncludeBuildOutput>
+    <IncludeSymbols>false</IncludeSymbols>
+    
+    <!-- 将输出文件放到lib\net10.0目录 -->
+    <PackageOutputPath>$(MSBuildThisFileDirectory)..\..\..\nuget</PackageOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Manifest Include="app.manifest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="bin\x64\Debug\net10.0-windows10.0.26100.0\win-x64\Snap.Hutao.Remastered.Elevated.Launcher.exe" />
+  </ItemGroup>
+
+  <!-- 将输出文件包含在NuGet包的lib\net10.0目录中（不包含符号文件） -->
+  <ItemGroup>
+    <None Include="$(OutputPath)$(AssemblyName).exe" Pack="true" PackagePath="lib\net10.0\$(AssemblyName).exe" />
+    <None Include="$(OutputPath)$(AssemblyName).dll" Pack="true" PackagePath="lib\net10.0\$(AssemblyName).dll" Condition="Exists('$(OutputPath)$(AssemblyName).dll')" />
+    <None Include="$(OutputPath)$(AssemblyName).deps.json" Pack="true" PackagePath="lib\net10.0\$(AssemblyName).deps.json" Condition="Exists('$(OutputPath)$(AssemblyName).deps.json')" />
+    <None Include="$(OutputPath)$(AssemblyName).runtimeconfig.json" Pack="true" PackagePath="lib\net10.0\$(AssemblyName).runtimeconfig.json" Condition="Exists('$(OutputPath)$(AssemblyName).runtimeconfig.json')" />
+  </ItemGroup>
+
+  <!-- 构建后目标：将文件复制到包目录（不包含符号文件） -->
+  <Target Name="CopyOutputToPackage" AfterTargets="Build" Condition="'$(GeneratePackageOnBuild)' == 'true'">
+    <ItemGroup>
+      <LauncherFiles Include="$(OutputPath)$(AssemblyName).exe" />
+      <LauncherFiles Include="$(OutputPath)$(AssemblyName).dll" Condition="Exists('$(OutputPath)$(AssemblyName).dll')" />
+      <LauncherFiles Include="$(OutputPath)$(AssemblyName).deps.json" Condition="Exists('$(OutputPath)$(AssemblyName).deps.json')" />
+      <LauncherFiles Include="$(OutputPath)$(AssemblyName).runtimeconfig.json" Condition="Exists('$(OutputPath)$(AssemblyName).runtimeconfig.json')" />
+    </ItemGroup>
+    
+    <MakeDir Directories="$(PackageOutputPath)" Condition="!Exists('$(PackageOutputPath)')" />
+    <MakeDir Directories="$(PackageOutputPath)\lib\net10.0\" Condition="!Exists('$(PackageOutputPath)\lib\net10.0\')" />
+    
+    <Copy SourceFiles="@(LauncherFiles)" DestinationFolder="$(PackageOutputPath)\lib\net10.0\" />
+    
+    <Message Text="Copied launcher files to package directory: $(PackageOutputPath)\lib\net10.0\" Importance="high" />
+  </Target>
+
+</Project>

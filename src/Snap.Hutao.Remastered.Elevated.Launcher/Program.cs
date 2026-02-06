@@ -63,46 +63,28 @@ internal static class Program
 
     private static void LaunchMainApplication()
     {
-        try
+        string protocolUrl = "hutao://";
+
+        Process.Start(new ProcessStartInfo
         {
-            // 启动器和主程序在同一个目录，直接在当前目录查找主程序
-            string currentDir = Path.GetDirectoryName(Environment.ProcessPath) ?? AppDomain.CurrentDomain.BaseDirectory;
-            string mainExePath = Path.Combine(currentDir, "Snap.Hutao.Remastered.exe");
-            
-            if (File.Exists(mainExePath))
-            {
-                Process.Start(new ProcessStartInfo
-                {
-                    FileName = mainExePath,
-                    UseShellExecute = true
-                });
-            }
-            else
-            {
-                // 如果当前目录找不到，直接退出
-                Debug.WriteLine($"Could not find main application: {mainExePath}");
-            }
-            
-            RefreshShellIconCache();
-        }
-        catch (Exception ex)
-        {
-            Debug.WriteLine($"Failed to launch main application: {ex}");
-        }
+            FileName = protocolUrl,
+            UseShellExecute = true
+        });
+
+        RefreshShellIconCache();
     }
 
     private static void RefreshShellIconCache()
     {
         try
         {
-            // 通知系统图标缓存已更新
             const uint SHCNE_ASSOCCHANGED = 0x08000000;
             const uint SHCNF_IDLIST = 0x0000;
             SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, IntPtr.Zero, IntPtr.Zero);
         }
         catch
         {
-            // 忽略错误
+
         }
     }
 }

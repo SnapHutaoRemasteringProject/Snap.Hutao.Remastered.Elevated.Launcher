@@ -11,7 +11,7 @@
     <Platforms>x64</Platforms>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <ApplicationIcon>..\Snap.Hutao.Remastered\Assets\Logo.ico</ApplicationIcon>
+    <ApplicationIcon>.\Assets\Logo.ico</ApplicationIcon>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <DebugType>embedded</DebugType>
     <DebugSymbols>false</DebugSymbols>
@@ -27,15 +27,13 @@
     <Company>SnapHutaoRemasteringProject</Company>
     <Description>Elevated launcher for Snap.Hutao.Remastered application</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/Snap-HutaoRemasteringProject/Snap.Hutao</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/Snap-HutaoRemasteringProject/Snap.Hutao</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered.Elevated.Launcher</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered.Elevated.Launcher</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>hutao;elevated;launcher;admin</PackageTags>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <IncludeBuildOutput>true</IncludeBuildOutput>
     <IncludeSymbols>false</IncludeSymbols>
-    
-    <PackageOutputPath>$(MSBuildThisFileDirectory)..\..\..\nuget</PackageOutputPath>
   </PropertyGroup>
 
   <ItemGroup>
